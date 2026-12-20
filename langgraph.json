@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "bookbridge": "./bookbridge/plataforma.py:grafo"
+  },
+  "env": ".env"
+}

@@ -1,0 +1,13 @@
+[project]
+name = "bookbridge"
+version = "1.0.0"
+description = "BookBridge multiagente com LangGraph"
+requires-python = ">=3.10"
+dependencies = [
+  "langgraph>=0.6", "langchain-core>=0.3", "langchain-openai", "langchain-community", "langchain-text-splitters",
+  "pydantic>=2", "httpx", "pandas", "supabase", "langsmith", "fastapi", "uvicorn", "langserve[all]", "sse-starlette",
+]
+
+[tool.setuptools]
+packages = ["bookbridge"]
+package-data = { bookbridge = ["*.sql"] }

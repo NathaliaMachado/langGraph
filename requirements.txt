@@ -1,0 +1,24 @@
+# Núcleo
+langgraph>=0.6
+langgraph-checkpoint-sqlite
+langchain-core>=0.3
+langchain-openai
+langchain-community
+langchain-text-splitters
+pydantic>=2
+httpx
+pandas
+# Produção e observabilidade
+supabase
+langsmith
+fastapi
+uvicorn
+sse-starlette
+orjson
+langserve[all]
+# Interface
+streamlit
+# Opcionais (veja o README)
+# crewai            # POC de comparação de frameworks (instale em ambiente separado se houver conflito)
+# a2a-sdk[http-server]   # servidor A2A real (a simulação local não precisa dele)
+# langgraph-cli[inmem]   # `langgraph dev`
