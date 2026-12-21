@@ -73,6 +73,10 @@ def mostrar_detalhes(r: dict) -> None:
             st.warning("Guardrails acionados: " + ", ".join(r["guardrails"]))
         if r.get("falhas"):
             st.error(f"Falhas de especialista: {r['falhas']}")
+        if aud.get("motivos"):
+            st.error("**Motivos da reprovação do auditor:**\n\n" + "\n".join(f"- {m}" for m in aud["motivos"]))
+        if aud.get("alertas"):
+            st.warning("**Alertas do auditor:**\n\n" + "\n".join(f"- {a}" for a in aud["alertas"]))
         if aud.get("consenso", {}) and aud["consenso"].get("divergencias"):
             st.write("**Divergências resolvidas por consenso ponderado**")
             st.json(aud["consenso"]["divergencias"])

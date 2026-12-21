@@ -162,8 +162,9 @@ def auditar_fidelidade(resposta: str, concluidos: List[str], resultados: Dict[st
     """Confere se a resposta final obedeceu às instruções do prompt. Cada violação tem severidade 'alta' ou 'baixa'."""
     violacoes: List[Dict[str, str]] = []
     linhas = [l for l in resposta.strip().split("\n") if l.strip()]
-    if len(linhas) > 6:
-        violacoes.append({"regra": "max_6_linhas", "severidade": "alta", "detalhe": f"{len(linhas)} linhas"})
+    limite_linhas = 10 if "pedido" in resultados else 6   # resumo de pedido (título, quantidade, subtotal, frete, prazo) pede mais linhas
+    if len(linhas) > limite_linhas:
+        violacoes.append({"regra": "max_6_linhas", "severidade": "alta", "detalhe": f"{len(linhas)} linhas (limite {limite_linhas})"})
     usou_politica = "politicas" in concluidos and "Fonte:" in resultados.get("politicas", "") or "[BB-" in resultados.get("politicas", "")
     if usou_politica and not REGEX_FONTE.search(resposta):
         violacoes.append({"regra": "citar_fonte_da_politica", "severidade": "alta", "detalhe": "resposta usa política sem citar [BB-...]"})

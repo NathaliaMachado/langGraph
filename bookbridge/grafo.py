@@ -217,7 +217,7 @@ PROMPT_COMPOSICAO = (
     "Se um dado vier marcado como ESPECIALISTA_INDISPONIVEL, diga que não conseguiu confirmar essa parte e que o atendimento humano "
     "(segunda a sexta, 9h às 18h) pode ajudar. Se o resultado do pedido indicar que foi registrado, informe o número; se indicar que "
     "não foi registrado, explique o motivo. Nunca diga que registrou um pedido que não consta como registrado.\n\n"
-    "FORMATO: português, no máximo 6 linhas, valores com unidade (R$ ou US$). Ao usar regras de políticas, cite a fonte entre colchetes, "
+    "FORMATO: português, no máximo 6 linhas (até 10 num resumo de pedido), valores com unidade (R$ ou US$). Ao usar regras de políticas, cite a fonte entre colchetes, "
     "por exemplo [BB-FRETE-2026-V2]. Reproduza prazos, valores e limites exatamente como constam nos dados, sem combinar prazos "
     "diferentes. Quando o frete for grátis, diga apenas isso. Num resumo de pedido, informe título, quantidade, subtotal em reais e frete. "
     "Não mencione ferramentas, agentes nem marcadores internos.\n\n"
@@ -285,6 +285,14 @@ def no_finalizar(state: BBState, config: RunnableConfig) -> dict:
         escalar = True
     if escalar and (not state.get("auditoria", {}).get("aprovada", True) or veredito["acao"] == "bloquear"):
         texto = MENSAGEM_SEGURA
+    # Confirmação determinística do pedido: não depende de o LLM citar o resultado do nó "pedido"
+    pedido_txt = dicionario(state, "resultados").get("pedido", "")
+    if pedido_txt:
+        import re
+        m = re.search(r"Pedido\s+(\d+)\s+registrado", pedido_txt)
+        citado = (m.group(1) in texto) if m else (pedido_txt[:25] in texto)
+        if not citado:
+            texto = f"{texto}\n\n{pedido_txt}"
     return {"messages": [AIMessage(content=texto, id=state.get("msg_id") or f"resp-{uuid.uuid4().hex[:12]}")],
             "resposta_final": texto, "escalar_humano": escalar, "guardrails": registros}
 
