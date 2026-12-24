@@ -99,3 +99,6 @@ Cole `bookbridge/supabase_setup.sql` no **SQL Editor** do projeto Supabase. A `s
 ## Uso de IA
 Este trabalho foi desenvolvido com apoio extensivo do assistente Claude (Anthropic) para estruturar a arquitetura e escrever versões iniciais do código, do notebook e do relatório.
 A execução, a conferência dos resultados, a análise dos traces e as decisões finais são da autora.
+
+## Video de apresentação
+https://youtu.be/HbPHfUSEhb4
